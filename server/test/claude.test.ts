@@ -10,7 +10,7 @@ function mockAnthropicResponse(body: Record<string, unknown>) {
           id: "msg_test",
           type: "message",
           role: "assistant",
-          model: "claude-sonnet-5-5",
+          model: "claude-sonnet-5-6",
           stop_sequence: null,
           usage: { input_tokens: 1, output_tokens: 1 },
           ...body,
@@ -47,7 +47,7 @@ describe("Claude analysis request", () => {
     const [url, init] = fetchSpy.mock.calls[0] as [string, RequestInit];
     expect(String(url)).toContain("/v1/messages");
     const body = JSON.parse(String(init.body));
-    expect(body.model).toBe("claude-sonnet-5-5");
+    expect(body.model).toBe("claude-sonnet-5-6");
     expect(body.fallbacks).toBe("default");
     expect(body.output_config.format.type).toBe("json_schema");
     expect(body.output_config.format.schema.required).toEqual(["headline", "analysis"]);
@@ -111,8 +111,8 @@ describe("model usage logging", () => {
     expect(record).toMatchObject({
       kind: "compare",
       analysisMode: "gen_z",
-      model: "claude-sonnet-5-5",
-      servedModel: "claude-sonnet-5-5",
+      model: "claude-sonnet-5-6",
+      servedModel: "claude-sonnet-5-6",
       fellBack: false,
       effort: "medium",
       stopReason: "end_turn",
@@ -166,7 +166,7 @@ describe("model usage logging", () => {
 
     await callClaudeAnalysis("Analyze Player X.", "Straightforward", "straightforward");
 
-    expect(loggedRecords(infoSpy)[0]).toMatchObject({ model: "claude-sonnet-5-5", servedModel: "claude-fable-5-1", fellBack: true });
+    expect(loggedRecords(infoSpy)[0]).toMatchObject({ model: "claude-sonnet-5-6", servedModel: "claude-fable-5-1", fellBack: true });
   });
 
   it("still logs tokens when the request is declined", async () => {
@@ -204,8 +204,8 @@ describe("model usage logging", () => {
     expect(event.event_properties).toMatchObject({
       kind: "mirage_intro",
       analysis_mode: "old_coot",
-      model: "claude-sonnet-5-5",
-      served_model: "claude-sonnet-5-5",
+      model: "claude-sonnet-5-6",
+      served_model: "claude-sonnet-5-6",
       fell_back: false,
       effort: "medium",
       input_tokens: 1200,
@@ -219,14 +219,14 @@ describe("model usage logging", () => {
 
   it("returns null for token counts the API did not report", () => {
     const record = buildModelUsageRecord(
-      { model: "claude-sonnet-5-5", stop_reason: "end_turn", usage: { input_tokens: 50, output_tokens: 20 } },
-      { kind: "single", model: "claude-sonnet-5-5", effort: "medium", durationMs: 5 }
+      { model: "claude-sonnet-5-6", stop_reason: "end_turn", usage: { input_tokens: 50, output_tokens: 20 } },
+      { kind: "single", model: "claude-sonnet-5-6", effort: "medium", durationMs: 5 }
     );
     expect(record).toMatchObject({ inputTokens: 50, outputTokens: 20, thinkingTokens: null, cacheCreationInputTokens: null, cacheReadInputTokens: null, fellBack: false });
 
     const empty = buildModelUsageRecord(
-      { model: "claude-sonnet-5-5", stop_reason: null },
-      { kind: "single", model: "claude-sonnet-5-5", effort: "medium", durationMs: 5 }
+      { model: "claude-sonnet-5-6", stop_reason: null },
+      { kind: "single", model: "claude-sonnet-5-6", effort: "medium", durationMs: 5 }
     );
     expect(empty).toMatchObject({ inputTokens: null, outputTokens: null, thinkingTokens: null, stopReason: null });
   });
