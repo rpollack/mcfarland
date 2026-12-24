@@ -10,7 +10,7 @@ export type ModelRates = {
 };
 
 /**
- * Anthropic first-party API list prices as of 2026-11-03 (claude-api reference, "Current Models" table).
+ * Anthropic first-party API list prices as of 2026-11-03 (Sonnet 5.6 and Opus 5.6 added 2026-12-24 from the model docs) (claude-api reference, "Current Models" table).
  * Input/output prices and the cache-read prices for Opus 5.5 ($0.20) and Sonnet 5.5 ($0.10) are published values.
  * Cache writes use the documented 1.25x-input multiplier and cache reads for the remaining models use the documented
  * 0.1x-input multiplier, because no separate figure is listed for them. Haiku 5.5 uses its <=100K-token prompt prices
@@ -23,11 +23,13 @@ const RATES: Record<string, ModelRates> = {
   "claude-fable-5-1": { input: 10, output: 50, cacheWrite: 12.5, cacheRead: 1 },
   "claude-mythos-5-1": { input: 10, output: 50, cacheWrite: 12.5, cacheRead: 1 },
   "claude-fable-5": { input: 10, output: 50, cacheWrite: 12.5, cacheRead: 1 },
+  "claude-opus-5-6": { input: 4, output: 20, cacheWrite: 5, cacheRead: 0.2 },
   "claude-opus-5-5": { input: 4, output: 20, cacheWrite: 5, cacheRead: 0.2 },
   "claude-opus-5": { input: 5, output: 25, cacheWrite: 6.25, cacheRead: 0.5 },
   "claude-opus-4-8": { input: 5, output: 25, cacheWrite: 6.25, cacheRead: 0.5 },
   "claude-opus-4-7": { input: 5, output: 25, cacheWrite: 6.25, cacheRead: 0.5 },
   "claude-opus-4-6": { input: 5, output: 25, cacheWrite: 6.25, cacheRead: 0.5 },
+  "claude-sonnet-5-6": { input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1 },
   "claude-sonnet-5-5": { input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1 },
   "claude-sonnet-5": { input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.2 },
   "claude-sonnet-4-6": { input: 3, output: 15, cacheWrite: 3.75, cacheRead: 0.3 },

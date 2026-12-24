@@ -13,6 +13,11 @@ describe("estimateCostUsd", () => {
     expect(estimateCostUsd({ model: "claude-sonnet-5-5", servedModel: "claude-sonnet-5-5", ...usage })).toBeCloseTo(2 + 10 + 2.5 + 0.1, 6);
   });
 
+  it("prices claude-sonnet-5-6 like Sonnet 5.5 and claude-opus-5-6 like Opus 5.5", () => {
+    expect(estimateCostUsd({ model: "claude-sonnet-5-6", servedModel: "claude-sonnet-5-6", ...usage })).toBeCloseTo(2 + 10 + 2.5 + 0.1, 6);
+    expect(getModelRates("claude-opus-5-6")).toEqual({ input: 4, output: 20, cacheWrite: 5, cacheRead: 0.2 });
+  });
+
   it("prices fixed token counts", () => {
     const cost = estimateCostUsd({
       model: "claude-sonnet-5-5",

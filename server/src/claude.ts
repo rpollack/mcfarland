@@ -39,7 +39,7 @@ let testChatHandler: ChatHandler | null = null;
 let testFantasyDecisionHandler: FantasyDecisionHandler | null = null;
 const uncacheableResponses = new WeakSet<AnalysisResponse>();
 const uncacheableFantasyResponses = new WeakSet<FantasyDecisionResponse>();
-const DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5";
+const DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-6";
 const MODEL_EFFORT = "medium";
 /** Headline used when no analysis could be produced (missing API key or a failed model call). */
 export const ANALYSIS_UNAVAILABLE_HEADLINE = "Analysis unavailable";

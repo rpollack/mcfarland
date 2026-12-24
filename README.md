@@ -128,7 +128,7 @@ The Express server serves the built React app at `http://localhost:3000`.
 | Name | Purpose | Default |
 | ---- | ------- | ------- |
 | `ANTHROPIC_API_KEY` | Enables Claude-generated headline and analysis responses. | unset |
-| `ANTHROPIC_MODEL` | Claude model used for generated headline and analysis responses. Non-Haiku models also get server-side refusal fallback. | `claude-sonnet-5-5` |
+| `ANTHROPIC_MODEL` | Claude model used for generated headline and analysis responses. Non-Haiku models also get server-side refusal fallback. | `claude-sonnet-5-6` |
 | `DATABASE_URL` | Enables Postgres-backed analysis cache and weekly trend storage. | unset |
 | `AMPLITUDE_API_KEY` | Sends analytics events to a specific Amplitude project. Set it explicitly to report from a non-production run; set it empty to turn reporting off. | built-in project key, used only in live production (not tests, CI, local dev or Render preview deploys) |
 | `ADMIN_PASSWORD` | Password entered at `/admin` to start an admin session. Failed logins are limited to 5 per IP per 15 minutes. Changing it signs out existing sessions. | unset |
